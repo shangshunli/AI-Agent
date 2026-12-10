@@ -1,0 +1,6 @@
+target/
+!.mvn/wrapper/maven-wrapper.jar
+*.log
+
+# 含 API Key 的本地配置，禁止提交
+src/main/resources/application-local.yml

@@ -1,0 +1,36 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: ai-agent
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:local}
+
+agent:
+  max-iterations: 5
+  timeout: 120s
+  system-prompt: |
+    你是一个智能助手。需要实时信息或精确计算时，请调用提供的工具，
+    拿到工具结果后再给出最终答案；工具无法满足需求时，直接用自身知识回答。
+  allowed-origins:
+    - http://localhost:5173
+    - http://127.0.0.1:5173
+
+llm:
+  # 阿里云百炼原生协议接入，账号欠费时不可用，默认关闭
+  qwen:
+    enabled: false
+    api-key: ${DASHSCOPE_API_KEY:}
+    default-model: qwen-plus
+    models:
+      - qwen-turbo
+      - qwen-plus
+      - qwen-max
+  # 千问 Token Plan，OpenAI 兼容协议；models 留空时从 /models 自动发现对话模型
+  token-plan:
+    enabled: true
+    base-url: https://token-plan.maas.qianwenaiapi.com/compatible-mode/v1
+    api-key: ${TOKEN_PLAN_API_KEY:}
+    default-model: qwen3.7-plus
+    models: []
